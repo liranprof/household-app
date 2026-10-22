@@ -1,0 +1,22 @@
+{
+  "name": "household-app",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "typecheck": "npm run typecheck -w apps/web",
+    "db:start": "supabase start",
+    "db:reset": "supabase db reset",
+    "db:push": "supabase db push",
+    "db:test": "supabase test db",
+    "functions:deploy": "supabase functions deploy cron-tick --no-verify-jwt && supabase functions deploy setup-owner --no-verify-jwt && supabase functions deploy invite-member",
+    "dev:local": "npm run dev:local -w apps/web",
+    "functions:serve": "supabase functions serve --env-file supabase/functions/.env"
+  },
+  "devDependencies": {
+    "supabase": "^2.121.0"
+  }
+}

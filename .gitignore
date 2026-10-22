@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dev-dist/
+.env
+.env.local
+*.local
+supabase/.branches
+supabase/.temp
+supabase/functions/.env
+.DS_Store
+.npm-cache/
+
+# local-DB dev mode
+apps/web/.env.localdb
+supabase/.local-test-users
+*.tsbuildinfo
