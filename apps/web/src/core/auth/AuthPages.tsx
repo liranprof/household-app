@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { supabase } from '@/core/supabase';
 import { MIN_PASSWORD_LENGTH, isStrongPassword } from '@shared/users.ts';
 import { useAuth } from './AuthProvider';
 
 const PASSWORD_HINT = `לפחות ${MIN_PASSWORD_LENGTH} תווים, עם אותיות וספרות`;
 
-/** Asks the setup-owner function whether the household still needs its first-time setup. */
-function useNeedsSetup(): boolean {
-  const [needs, setNeeds] = useState(false);
+/** Asks the setup-owner function whether the household still needs its first-time setup (null while asking). */
+function useNeedsSetup(): boolean | null {
+  const [needs, setNeeds] = useState<boolean | null>(null);
   useEffect(() => {
     supabase.functions
       .invoke('setup-owner', { body: { action: 'status' } })
@@ -52,7 +52,7 @@ export function LoginPage() {
         <button className="btn primary" disabled={busy}>כניסה</button>
         <button type="button" className="btn ghost" onClick={forgot}>שכחתי סיסמה</button>
         {msg && <div className="small">{msg}</div>}
-        {needsSetup && (
+        {needsSetup === true && (
           <Link className="btn" to="/setup">הגדרה ראשונית של הבעלים</Link>
         )}
       </form>
@@ -66,6 +66,7 @@ export function LoginPage() {
  */
 export function SetupOwnerPage() {
   const navigate = useNavigate();
+  const needsSetup = useNeedsSetup();
   const [household, setHousehold] = useState('הבית שלנו');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -100,6 +101,10 @@ export function SetupOwnerPage() {
     }
   };
 
+  // once a household exists the setup screen is gone (the server refuses it too)
+  if (needsSetup === null) return <div className="empty">טוען…</div>;
+  if (!needsSetup) return <Navigate to="/" replace />;
+
   return (
     <div className="auth-page">
       <form className="card stack" onSubmit={submit}>
@@ -118,10 +123,11 @@ export function SetupOwnerPage() {
         <span className="small muted">{PASSWORD_HINT}</span>
         <label className="field"><span>קוד הגדרה</span>
           <input className="input" autoComplete="off" dir="ltr" placeholder="XXXX-XXXX-XXXX" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} required /></label>
-        <span className="small muted">הקוד נמצא בקובץ <code>supabase/functions/.env</code> (SETUP_CODE).</span>
-        <button className="btn primary" disabled={busy}>יצירת חשבון ומשק בית</button>
-        <Link className="btn ghost" to="/">חזרה לכניסה</Link>
-        {msg && <div className="small danger">{msg}</div>}
+        <span className="small muted">
+          הקוד הוא SETUP_CODE של השרת: בענן בקובץ <code>supabase/functions/.env.production</code>, ובסביבה המקומית ב-<code>supabase/functions/.env</code>.
+        </span>
+        {msg && <div className="form-error" role="alert">{msg}</div>}
+        <button className="btn primary" disabled={busy}>{busy ? 'יוצר…' : 'יצירת חשבון ומשק בית'}</button>
       </form>
     </div>
   );
@@ -167,7 +173,7 @@ export function SetPasswordPage() {
         <label className="field"><span>אימות סיסמה</span>
           <input className="input" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} /></label>
         <button className="btn primary">שמירה</button>
-        {msg && <div className="small danger">{msg}</div>}
+        {msg && <div className="small danger" role="alert">{msg}</div>}
       </form>
     </div>
   );

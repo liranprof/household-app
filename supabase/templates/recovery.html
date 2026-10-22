@@ -1,6 +1,39 @@
-<div dir="rtl" style="font-family: Arial, sans-serif; font-size: 16px; line-height: 1.5">
-  <h2>איפוס סיסמה</h2>
-  <p>ביקשת לבחור סיסמה חדשה לאפליקציית ניהול הבית:</p>
-  <p><a href="{{ .ConfirmationURL }}" style="background:#2f6f5e;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">בחירת סיסמה חדשה</a></p>
-  <p style="color:#666;font-size:13px">אם לא ביקשת, אפשר להתעלם מהמייל.</p>
-</div>
+<!-- Password reset email (Supabase "Reset password"). Same look as invite.html; inline styles + tables only. -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="rtl" style="background:#eef3f1;padding:32px 12px;font-family:Arial,Helvetica,sans-serif;">
+  <tr>
+    <td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(31,77,64,0.12);">
+        <tr>
+          <td align="center" style="background:#2f6f5e;background-image:linear-gradient(135deg,#2f6f5e 0%,#4f9a83 100%);padding:36px 24px 28px;">
+            <div style="font-size:52px;line-height:1;">🔑</div>
+            <h1 style="margin:14px 0 4px;color:#ffffff;font-size:26px;font-weight:bold;">בחירת סיסמה חדשה</h1>
+            <p style="margin:0;color:#d9efe7;font-size:15px;">אפליקציית ניהול הבית</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:30px 32px 8px;color:#1d2420;font-size:16px;line-height:1.7;text-align:right;">
+            <p style="margin:0 0 14px;font-size:18px;font-weight:bold;">שלום 👋</p>
+            <p style="margin:0 0 22px;">קיבלנו בקשה לבחור סיסמה חדשה לחשבון שלך. לחיצה על הכפתור תפתח את האפליקציה במסך בחירת הסיסמה.</p>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:0 32px 26px;">
+            <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#2f6f5e;color:#ffffff;font-size:17px;font-weight:bold;text-decoration:none;padding:15px 34px;border-radius:12px;">בחירת סיסמה חדשה</a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:0 32px 28px;">
+            <div style="background:#fff7e0;border-radius:10px;padding:12px 14px;color:#7a5a12;font-size:13px;line-height:1.6;text-align:right;">
+              ⏳ הקישור תקף <b>שעה אחת</b>. אם הוא פג, אפשר לבקש קישור חדש ב"שכחתי סיסמה" במסך הכניסה.
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="background:#f7f7f5;padding:18px 24px;color:#8a938e;font-size:12px;line-height:1.6;">
+            לא ביקשת לאפס סיסמה? אפשר להתעלם מהמייל, והסיסמה הנוכחית תישאר בתוקף.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>

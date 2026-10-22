@@ -1,8 +1,8 @@
 export const ROLES = ['owner', 'admin', 'member'] as const;
 export type Role = (typeof ROLES)[number];
 
-/** Invitation links validity. Supabase caps email-link expiry at 24h, so this is the effective value. */
-export const INVITE_VALID_HOURS = 24;
+/** Invitation / reset links validity — mirrors the project setting "Email OTP expiration" (3600s). */
+export const INVITE_VALID_HOURS = 1;
 
 /** Password policy — mirrored in supabase/config.toml (minimum_password_length, password_requirements). */
 export const MIN_PASSWORD_LENGTH = 8;

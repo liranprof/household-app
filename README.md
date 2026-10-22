@@ -62,11 +62,12 @@ select vault.create_secret('https://gicsyyltadtylbnebpon.supabase.co', 'project_
 select vault.create_secret('<CRON_SECRET מתוך supabase/functions/.env>', 'cron_secret');
 ```
 
-הגדרות בלוח הבקרה של Supabase:
-- **Authentication → Sign In / Providers**: לכבות את "Allow new users to sign up".
-- **Authentication → URL Configuration**: ב-Site URL לשים את כתובת האתר, ולהוסיף את `…/set-password` ל-Redirect URLs.
-- **Authentication → Emails**: להדביק את התבניות מ-`supabase/templates/` (Invite user, Reset password).
-- **Organization → Team**: להוסיף את המייל של כל חבר במשק הבית, כי שירות המייל המובנה שולח רק לחברי הצוות.
+הגדרות בלוח הבקרה של Supabase. בענן הן הוגדרו ידנית, כי מפתח ה-CLI המצומצם לא מורשה לשנות הגדרות התחברות:
+- **Authentication → Sign In / Providers**: "Allow new users to sign up" כבוי. ב-Email: סיסמה מינימלית 8 תווים, Letters and digits, ו-Email OTP expiration 3600 (שעה).
+- **Authentication → URL Configuration**: Site URL ורשימת Redirect URLs (`http://localhost:5173/**`). אחרי העלאה ל-Cloudflare מוסיפים את הכתובת הציבורית.
+- **Authentication → Emails → SMTP Settings**: Gmail (`smtp.gmail.com`, פורט 465, סיסמת אפליקציה של Google). בלי SMTP משלך, Supabase שולחת מיילים רק לחברי הצוות ולא מאפשרת לערוך תבניות.
+- **Authentication → Emails → Templates**: Invite user ו-Reset password, מהקבצים ב-`supabase/templates/`.
+- **Vault** (סודות לתזמון): מריצים פעם אחת `npx supabase db query --linked -f supabase/.cloud-vault.sql`.
 
 ## משתמש ראשון (הבעלים)
 
@@ -97,6 +98,6 @@ npm run functions:serve     # Edge Functions מקומית (מיילים נכנס
 
 ## מגבלות ידועות
 
-- קישור הזמנה תקף 24 שעות ולא 48, כי זה המקסימום ש-Supabase מאפשר לקישורי מייל.
+- קישור הזמנה ואיפוס סיסמה תקף שעה (Email OTP expiration = 3600), לפי המלצת האבטחה של Supabase. אם פג, שולחים הזמנה חדשה.
 - באייפון התראות מגיעות רק אחרי "הוספה למסך הבית" ב-iOS 16.4 ומעלה. מסך ההתקנה מסביר את זה.
 - הייצוא "ל-Excel" הוא קובץ CSV בקידוד UTF-8, ש-Excel פותח ישירות.

@@ -16,7 +16,12 @@ export function AttachmentsPanel({ item }: { item: ItemFull }) {
   const camera = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const { data: files = [] } = useQuery({ queryKey: ['attachments', item.id], queryFn: () => fetchAttachments(item.id) });
-  const refresh = () => qc.invalidateQueries({ queryKey: ['attachments', item.id] });
+  // the change log records every upload / removal, so it refreshes too
+  const refresh = () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: ['attachments', item.id] }),
+      qc.invalidateQueries({ queryKey: ['item', item.id, 'history'] }),
+    ]);
 
   const upload = async (list: FileList | null) => {
     if (!list?.length) return;

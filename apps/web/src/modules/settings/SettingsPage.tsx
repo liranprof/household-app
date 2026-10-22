@@ -3,13 +3,12 @@ import { Link } from 'react-router-dom';
 import { useAuth, useSession } from '@/core/auth/AuthProvider';
 import { useOnline, RequiresConnection } from '@/core/offline/useOnline';
 import { supabase, unwrap } from '@/core/supabase';
-import { enablePush, pushPermission } from '@/core/push';
-import { isIos, isStandalone } from '@/core/pwa/pwa';
 import { clearOfflineData } from '@/core/offline/db';
 import { useToast, errorText } from '@/core/ui/Toast';
 import type { UserPrefs } from '@/core/types';
 import { DEFAULT_ASSIGNEE_OPTIONS, isStrongPassword } from '@shared/users.ts';
 import { CategoryManager } from './CategoryManager';
+import { NotificationsCard } from './NotificationsCard';
 
 const ASSIGNEE_LABELS = { me: 'אני', all: 'שנינו / כולם', none: 'ללא' } as const;
 
@@ -21,7 +20,6 @@ export function SettingsPage() {
   const [name, setName] = useState(me.display_name);
   const [draft, setDraft] = useState<UserPrefs>(prefs);
   const [password, setPassword] = useState('');
-  const [perm, setPerm] = useState(pushPermission());
 
   if (!online) return <RequiresConnection />;
   const rd = draft.reminder_defaults;
@@ -57,18 +55,7 @@ export function SettingsPage() {
         </Link>
       )}
 
-      <div className="card stack">
-        <b>התראות במכשיר הזה</b>
-        {perm === 'granted' ? (
-          <span className="small">פעילות ✓</span>
-        ) : perm === 'unsupported' ? (
-          <span className="small muted">{isIos() && !isStandalone() ? 'באייפון: קודם "הוספה למסך הבית" ואז לפתוח מהאייקון.' : 'הדפדפן לא תומך בהתראות.'}</span>
-        ) : (
-          <button className="btn primary" onClick={async () => {
-            try { await enablePush(); setPerm(pushPermission()); toast('ההתראות הופעלו'); } catch (err) { toast(errorText(err)); }
-          }}>הפעלת התראות</button>
-        )}
-      </div>
+      <NotificationsCard />
 
       <div className="section-title">פרופיל</div>
       <div className="card stack">

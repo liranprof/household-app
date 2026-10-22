@@ -142,7 +142,7 @@ export function HouseholdAdminPage() {
             <input className="input" type="email" placeholder="אימייל" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <button className="btn primary" disabled={busy || !email || !name} onClick={() => invite(email.trim(), name.trim())}>שליחת הזמנה</button>
-          <span className="small muted">המשתמש מקבל מייל עם קישור לבחירת סיסמה (תקף 24 שעות). אם פג — "שליחת הזמנה חדשה".</span>
+          <span className="small muted">המשתמש מקבל מייל עם קישור לבחירת סיסמה (תקף שעה). אם פג — "שליחת הזמנה חדשה".</span>
         </div>
       </div>
 

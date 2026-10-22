@@ -200,7 +200,7 @@ export function AddItemSheet({ initialKind, onClose }: { initialKind: ItemKind; 
         )}
 
         <button type="submit" className="btn primary" disabled={!title.trim() || busy}>
-          הוסף
+          {busy ? 'שומר…' : 'הוסף'}
         </button>
         {!online && <span className="small muted">אין חיבור — הפריט יישלח כשהחיבור יחזור.</span>}
       </form>

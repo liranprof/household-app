@@ -26,12 +26,20 @@ function deviceName(): string {
   return 'דפדפן';
 }
 
+/** The browser did not grant permission: 'denied' (blocked) or 'default' (prompt dismissed or shown quietly). */
+export class PushPermissionError extends Error {
+  constructor(public readonly permission: NotificationPermission) {
+    super(permission === 'denied' ? 'ההתראות חסומות בדפדפן' : 'ההתראות לא אושרו');
+  }
+}
+
 /** Must be called from a user gesture (iOS requirement). */
 export async function enablePush(): Promise<void> {
   if (!pushSupported()) throw new Error('הדפדפן לא תומך בהתראות. באייפון: קודם "הוספה למסך הבית".');
   if (!env.vapidPublicKey) throw new Error('חסר VITE_VAPID_PUBLIC_KEY');
+  // must be the first await, so the browser still sees the user's click
   const permission = await Notification.requestPermission();
-  if (permission !== 'granted') throw new Error('ההתראות לא אושרו בדפדפן');
+  if (permission !== 'granted') throw new PushPermissionError(permission);
 
   const reg = await navigator.serviceWorker.ready;
   const sub =
