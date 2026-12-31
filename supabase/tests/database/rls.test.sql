@@ -6,7 +6,7 @@ select plan(15);
 -- ---------------------------------------------------------------- fixtures
 insert into auth.users (id, email, aud, role)
 values ('00000000-0000-0000-0000-00000000000a', 'owner@test.local', 'authenticated', 'authenticated'),
-       ('00000000-0000-0000-0000-00000000000b', 'wife@test.local', 'authenticated', 'authenticated'),
+       ('00000000-0000-0000-0000-00000000000b', 'partner@test.local', 'authenticated', 'authenticated'),
        ('00000000-0000-0000-0000-00000000000c', 'stranger@test.local', 'authenticated', 'authenticated');
 
 create function pg_temp.login(uid uuid) returns void language plpgsql as $$
@@ -25,7 +25,7 @@ select public.bootstrap_household('בית', 'בעלים');
 select pg_temp.logout();
 
 insert into public.members (user_id, household_id, display_name, email, role)
-select '00000000-0000-0000-0000-00000000000b', id, 'אשתי', 'wife@test.local', 'member' from public.households;
+select '00000000-0000-0000-0000-00000000000b', id, 'בת הזוג', 'partner@test.local', 'member' from public.households;
 
 -- owner creates a shared task, a private anonymous expense and a private hidden one
 select pg_temp.login('00000000-0000-0000-0000-00000000000a');
@@ -40,7 +40,7 @@ select public.mark_expense_paid('10000000-0000-0000-0000-000000000002');
 select pg_temp.logout();
 
 -- ---------------------------------------------------------------- tests
--- 1-2: the wife can't read the owner's private expense, and sees only an aggregated anonymous total
+-- 1-2: the other member can't read the owner's private expense, and sees only an aggregated anonymous total
 select pg_temp.login('00000000-0000-0000-0000-00000000000b');
 select is((select count(*)::int from public.items where id = '10000000-0000-0000-0000-000000000002'), 0,
   'a member cannot read another member''s private expense');

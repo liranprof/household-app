@@ -6,7 +6,7 @@ select plan(37);
 
 insert into auth.users (id, email, aud, role)
 values ('00000000-0000-0000-0000-00000000000a', 'owner@test.local', 'authenticated', 'authenticated'),
-       ('00000000-0000-0000-0000-00000000000b', 'wife@test.local', 'authenticated', 'authenticated');
+       ('00000000-0000-0000-0000-00000000000b', 'partner@test.local', 'authenticated', 'authenticated');
 
 create function pg_temp.login(uid uuid) returns void language plpgsql as $$
 begin
@@ -26,7 +26,7 @@ select pg_temp.login('00000000-0000-0000-0000-00000000000a');
 select public.bootstrap_household('בית', 'בעלים');
 select pg_temp.logout();
 insert into public.members (user_id, household_id, display_name, email)
-values ('00000000-0000-0000-0000-00000000000b', pg_temp.hh(), 'אשתי', 'wife@test.local');
+values ('00000000-0000-0000-0000-00000000000b', pg_temp.hh(), 'בת הזוג', 'partner@test.local');
 
 -- ------------------------------------------------------------- bootstrap
 select is((select count(*)::int from public.categories where kind = 'shopping' and is_default), 9, 'default shopping categories seeded');

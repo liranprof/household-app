@@ -5,7 +5,7 @@ select plan(15);
 
 insert into auth.users (id, email, aud, role)
 values ('00000000-0000-0000-0000-00000000000a', 'owner@test.local', 'authenticated', 'authenticated'),
-       ('00000000-0000-0000-0000-00000000000b', 'wife@test.local', 'authenticated', 'authenticated');
+       ('00000000-0000-0000-0000-00000000000b', 'partner@test.local', 'authenticated', 'authenticated');
 
 create function pg_temp.login(uid uuid) returns void language plpgsql as $$
 begin
@@ -22,7 +22,7 @@ select pg_temp.login('00000000-0000-0000-0000-00000000000a');
 select public.bootstrap_household('בית', 'בעלים');
 select pg_temp.logout();
 insert into public.members (user_id, household_id, display_name, email)
-select '00000000-0000-0000-0000-00000000000b', id, 'אשתי', 'wife@test.local' from public.households;
+select '00000000-0000-0000-0000-00000000000b', id, 'בת הזוג', 'partner@test.local' from public.households;
 
 -- anonymous visitors can call nothing
 select ok(not has_function_privilege('anon', 'public.bootstrap_household(text, text)', 'execute'), 'anon cannot bootstrap');
